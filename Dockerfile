@@ -26,12 +26,24 @@ RUN apt-get update && apt-get install -y \
     # de índice gerados pelo apt-get
     && rm -rf /var/lib/apt/lists/*
 
-# Portas, Supervisor e comando pra inicializar
+# Configuração do servidor web
+# aqui estamos apagando todo o conteúdo padrão que vem com o apache
+RUN rm -rf /var/www/html/*
+
+# agora vamos copiar os arquivos da aplicação que definimos em ctf.conf
+COPY web/ /var/www/html/
+COPY config/ctf.conf /etc/apache2/sites-available/ctf.conf
+
+RUN a2enmod php8.1 rewrite && a2dissite 000-default.conf && a2ensite ctf.conf
+
+# Exposição das portas 
 EXPOSE 2121 2222 8080
 
+# Supervisor de processos
 # o supervisor age como um gerenciador dos outros processos, ele assume como o
 # primeiro processo PID 1 e ele se encarrega de manter os outros serviços
 # funcioando, se eles cairem ele poe eles de volta
-COPY supervisord.conf /etc/supervisor/conf.d/supervisord.conf
+COPY config/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
 
+# Comando de inicialização
 CMD ["/usr/bin/supervisord", "-c", "/etc/supervisor/conf.d/supervisord.conf"]
