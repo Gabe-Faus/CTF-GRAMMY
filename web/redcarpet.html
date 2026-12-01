@@ -3,9 +3,151 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Red Carpet</title>
+    <title>Red Carpet - OSCARS</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url(redcarpet.jpeg);
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-size: cover;
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: #ffffff;
+            position: relative;
+        }
+
+        /* Botão de Log In no canto superior direito */
+        .top-nav {
+            position: absolute;
+            top: 24px;
+            right: 36px;
+            z-index: 10;
+        }
+
+        .login-btn {
+            display: inline-block;
+            text-decoration: none;
+            background: linear-gradient(135deg, #d4af37, #aa7c11);
+            color: #1a0304;
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 10px 24px;
+            border-radius: 50px;
+            border: 2px solid #fff2a8;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .login-btn:hover {
+            background: linear-gradient(135deg, #fff2a8, #d4af37);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.6);
+        }
+
+        /* Layout principal */
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 120px;
+            width: 95%;
+            max-width: 1400px;
+            padding: 20px;
+        }
+
+        /* Card estilo Red Carpet VIP */
+        .square {
+            background: rgba(45, 6, 9, 0.82);
+            backdrop-filter: blur(8px);
+            width: 100%;
+            max-width: 580px;
+            border-radius: 16px;
+            border: 2px solid #d4af37;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), inset 0 0 15px rgba(212, 175, 55, 0.2);
+            padding: 40px;
+        }
+
+        .square h1 {
+            color: #d4af37;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+            padding-bottom: 12px;
+        }
+
+        .square p {
+            color: #f1e4c3;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        /* Destaque aumentado para a estatueta do Oscar */
+        .trophy-img {
+            max-width: 480px;
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.85));
+            transition: transform 0.4s ease;
+        }
+
+        .trophy-img:hover {
+            transform: scale(1.04);
+        }
+
+        /* Responsividade para telas menores */
+        @media (max-width: 900px) {
+            .container {
+                flex-direction: column-reverse;
+                text-align: center;
+                gap: 40px;
+            }
+            .square h1 {
+                font-size: 1.8rem;
+            }
+            .trophy-img {
+                max-width: 300px;
+            }
+            .top-nav {
+                top: 16px;
+                right: 20px;
+            }
+        }
+    </style>
 </head>
 <body>
-    <h1>This is the red carpet</h1>
+
+    <!-- Navegação / Log In -->
+    <nav class="top-nav">
+        <a href="login.html" class="login-btn">Log In</a>
+    </nav>
+
+    <!-- Conteúdo Principal -->
+    <main class="container">
+        <article class="square">
+            <h1>Welcome to the OSCARS Red Carpet</h1>
+            <p>
+                The Academy Awards represent the ultimate pinnacle of cinematic distinction — a legendary, world-renowned celebration honoring the visionary directors, performers, and creators who shape global culture. Step onto the iconic red carpet to experience unmatched Hollywood glamour, celebrate timeless masterpieces, and witness cinematic history unfolding in real time.
+            </p> 
+        </article>
+
+        <img src="statue.png" alt="OSCAR Award Trophy" class="trophy-img">
+    </main>
+
 </body>
 </html>
